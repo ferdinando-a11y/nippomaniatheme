@@ -1,13 +1,20 @@
 {%- assign collection = section.settings.collection -%}
 {%- assign count = collection.products_count | default: 0 -%}
-<div class="nippo-section nippo-bg-{{ section.settings.background }}">
+<div class="nippo-section nippo-burst nippo-bg-{{ section.settings.background }}">
   <div class="nippo-wrap">
     <div class="nippo-split">
       <div class="nippo-split__art">
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 700, 1000', sizes: '(min-width: 750px) 460px, 90vw' }}
         {%- elsif section.settings.art == 'kit' -%}
-          {%- render 'nippo-icon', icon: 'kit' -%}
+          <div class="nippo-kit">
+            {%- render 'nippo-icon', icon: 'kit' -%}
+            {%- assign motifs = 'sakura,onda,girella,onigiri' | split: ',' -%}
+            {%- for motif in motifs -%}
+              {%- assign orb_class = 'nippo-kit__orb nippo-kit__orb--' | append: forloop.index -%}
+              {%- render 'nippo-orb', motif: motif, class: orb_class -%}
+            {%- endfor -%}
+          </div>
         {%- else -%}
           {%- render 'nippo-mascot' -%}
         {%- endif -%}

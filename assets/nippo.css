@@ -1,5 +1,5 @@
 /* NIPPOMANIA brand layer, loaded after base.css */
-:root{--n-red:#d7000f;--n-ink:#141414;--n-yellow:#ffd400;--n-white:#fff;--n-line:.3rem solid var(--n-ink);--n-radius:1.8rem}
+:root{--n-red:#d7000f;--n-ink:#141414;--n-yellow:#ffd400;--n-white:#fff;--n-pink:#ff8fb3;--n-sky:#6fcbef;--n-zig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M0 24 24 1 48 24Z'/%3E%3C/svg%3E") 50% 0/4.8rem 100% repeat-x;--n-line:.3rem solid var(--n-ink);--n-radius:1.8rem}
 h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .nippo-wrap{max-width:var(--page-width);margin:0 auto;padding:0 5rem}
 .nippo-section{padding:5.6rem 0}
@@ -16,6 +16,8 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .nippo-bg-red{background:var(--n-red);color:var(--n-white)}
 .nippo-bg-yellow{background:var(--n-yellow);color:var(--n-ink)}
 .nippo-bg-black{background:var(--n-ink);color:var(--n-white)}
+.nippo-bg-pink{background:var(--n-pink);color:var(--n-ink)}
+.nippo-bg-sky{background:var(--n-sky);color:var(--n-ink)}
 .nippo-bg-white{background:var(--n-white);color:var(--n-ink)}
 
 /* Header, footer and Dawn components */
@@ -39,22 +41,60 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .footer{border-top:var(--n-line)}
 .footer .footer-block__heading{font-family:var(--font-heading-family)}
 
-/* Hero */
-.nippo-hero{position:relative;overflow:hidden;background:var(--n-red);color:var(--n-white)}
-.nippo-hero__stage{position:relative;display:flex;min-height:min(76rem,calc(100vh - 14rem))}
-.nippo-hero__copy{position:relative;z-index:3;width:100%;padding-top:7.2rem;padding-bottom:22rem}
-.nippo-hero__title{margin:0;max-width:min(46vw,70rem);font-family:var(--font-heading-family);font-size:clamp(4rem,6vw,8.8rem);line-height:1;letter-spacing:-.02em;color:inherit}
-.nippo-hero__copy .nippo-text{margin-top:2rem;max-width:38ch;font-size:2rem;font-weight:500}
+/* Hero: a manga page. --u is one unit of the 900x780 illustration */
+.nippo-hero{display:block;position:relative;overflow:hidden;background:var(--n-white);color:var(--n-white);container-type:inline-size}
+.nippo-hero__page{--w:min(100cqw,160rem);--u:calc(var(--w)*.56/900);position:relative;display:grid;grid-template-columns:44% 56%;max-width:160rem;margin:0 auto}
+.nippo-hero__copy{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;margin:calc(var(--u)*10) calc(var(--u)*-60) calc(var(--u)*10) calc(var(--u)*14);padding:3rem calc(var(--u)*90) 3rem 4.4rem}
+.nippo-hero__copy::before,.nippo-hero__copy::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--n-ink);clip-path:polygon(0 0,100% 0,calc(100% - var(--u)*61) 100%,0 100%)}
+.nippo-hero__copy::after{inset:calc(var(--u)*9);background:radial-gradient(circle,#a8000b 32%,transparent 36%) 0 0/1.4rem 1.4rem,var(--n-red);background-image:linear-gradient(200deg,var(--n-red) 45%,rgb(215 0 15/.2)),radial-gradient(circle,#a8000b 32%,transparent 36%);background-size:auto,1.4rem 1.4rem}
+.nippo-hero__title{margin:0;font-family:var(--font-heading-family);font-size:clamp(4rem,5.2cqw,8.2rem);line-height:1.02;letter-spacing:-.02em;color:inherit}
+.nippo-hero__copy .nippo-text{margin-top:2rem;max-width:34ch;font-size:clamp(1.7rem,1.4cqw,2.1rem);font-weight:500}
 .nippo-actions{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:2.8rem}
-.nippo-hero__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.nippo-hero--image .nippo-hero__copy{padding-bottom:7.2rem}
-.nippo-hero--image .nippo-hero__stage::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(20 20 20/.75),rgb(20 20 20/.1))}
-.nippo-scene{position:absolute;inset:0}
-.nippo-scene svg{display:block;position:absolute}
-.nippo-scene__back{inset:0;width:100%;height:100%}
-.nippo-scene__front{left:0;bottom:-.4rem;width:100%;height:21rem}
-.nippo-scene__mascot{width:min(36vw,48rem);right:8%;bottom:9rem;animation:nippo-bob 4s ease-in-out infinite}
-@keyframes nippo-bob{50%{transform:translateY(-1.4rem) rotate(-2deg)}}
+.nippo-hero__art{position:relative;aspect-ratio:900/780}
+.nippo-hero__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(8.7% 1.8%,98.4% 1.8%,98.4% 98.2%,2% 98.2%)}
+.nippo-manga{display:block;width:100%;height:100%;overflow:visible}
+.nippo-manga *{transform-box:fill-box;transform-origin:center}
+.nippo-manga__hero{animation:nippo-leap 2.6s ease-in-out infinite}
+.nippo-manga__wheel{animation:nippo-spin 5s linear infinite}
+.nippo-manga__eyes{animation:nippo-blink 5s linear infinite}
+.nippo-manga__lines{animation:nippo-lines 1.4s steps(1) infinite}
+.nippo-manga__crunch{animation:nippo-crunch 2.6s ease-in-out infinite}
+.nippo-orb,.nippo-sfx{display:block;height:auto}
+.nippo-sfx{overflow:visible;fill:var(--n-white);stroke:var(--n-ink);stroke-width:14;stroke-linejoin:round;paint-order:stroke}
+.nippo-hero__orb,.nippo-hero__sfx{position:absolute}
+.nippo-hero__orb{width:11%;animation:nippo-float 3.4s ease-in-out infinite}
+.nippo-hero__orb--1{left:14%;top:47%;width:13%}
+.nippo-hero__orb--2{left:84%;top:43%;width:12%;animation-delay:-.8s}
+.nippo-hero__orb--3{left:14%;top:10%;width:10%;animation-delay:-1.6s}
+.nippo-hero__orb--4{left:85%;top:7%;width:9%;animation-delay:-2.2s}
+.nippo-hero__orb--5{left:73%;top:53%;width:9%;animation-delay:-2.8s}
+.nippo-hero__sfx{animation:nippo-pop 2.6s ease-in-out infinite}
+.nippo-hero__sfx--1{left:24%;top:5%;width:25%;rotate:-9deg;fill:var(--n-yellow)}
+.nippo-hero__sfx--2{left:76%;top:74%;width:21%;rotate:-10deg;fill:var(--n-white)}
+.nippo-hero.is-paused *{animation-play-state:paused!important}
+@keyframes nippo-leap{50%{transform:translateY(-1.8rem) rotate(2.5deg)}}
+@keyframes nippo-spin{to{transform:rotate(360deg)}}
+@keyframes nippo-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes nippo-lines{50%{transform:rotate(4deg)}}
+@keyframes nippo-crunch{0%,60%,100%{transform:none}68%{transform:rotate(-5deg)}76%{transform:rotate(5deg)}84%{transform:rotate(-3deg)}}
+@keyframes nippo-float{50%{transform:translateY(-1.4rem) rotate(14deg)}}
+@keyframes nippo-pop{0%,60%,100%{transform:none}74%{transform:scale(1.14)}}
+
+/* Manga details shared by the sections */
+.nippo-head__title{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2.4rem}
+.nippo-head__sfx{width:clamp(12rem,13vw,18rem);rotate:-7deg;fill:var(--n-yellow);animation:nippo-pop 2.6s ease-in-out 3}
+.nippo-section{position:relative}
+.nippo-section>.nippo-wrap{position:relative;z-index:1}
+.nippo-section::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:2.4rem;margin-bottom:-1px;z-index:2;pointer-events:none}
+.nippo-section.nippo-bg-red::before,.nippo-section.nippo-bg-yellow::before{background:var(--n-red);-webkit-mask:var(--n-zig);mask:var(--n-zig)}
+.nippo-section.nippo-bg-yellow::before{background:var(--n-yellow)}
+.nippo-section.nippo-bg-red{background:repeating-linear-gradient(104deg,transparent 0 5rem,rgb(20 20 20/.1) 5rem 5.6rem,transparent 5.6rem 9rem,rgb(20 20 20/.1) 9rem 11rem),var(--n-red)}
+.nippo-section.nippo-bg-white{background:radial-gradient(circle,var(--n-yellow) 26%,transparent 30%) 0 0/2rem 2rem,var(--n-white);background-image:linear-gradient(215deg,rgb(255 255 255/.1),var(--n-white) 32%),radial-gradient(circle,var(--n-yellow) 26%,transparent 30%);background-size:auto,2rem 2rem}
+.nippo-burst{overflow-x:clip}
+.nippo-burst::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 27% 52%,rgb(255 255 255/.55) 0 8deg,transparent 8.1deg 20deg)}
+.nippo-kit{position:relative;width:min(100%,42rem)}
+.nippo-kit .nippo-kit__orb{position:absolute;width:20%;animation:nippo-float 3.4s ease-in-out infinite}
+.nippo-kit .nippo-kit__orb--1{left:-3%;top:4%}.nippo-kit .nippo-kit__orb--2{left:36%;top:-9%;animation-delay:-1s}.nippo-kit .nippo-kit__orb--3{left:82%;top:6%;animation-delay:-2s}.nippo-kit .nippo-kit__orb--4{left:93%;top:56%;width:15%;animation-delay:-2.6s}
 
 /* Conveyor belt */
 .nippo-belt{position:relative;z-index:4;border-block:var(--n-line);background:var(--n-ink);overflow:hidden}
@@ -62,23 +102,30 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .nippo-belt__set{display:flex;gap:2.4rem;margin:0;padding:1.8rem 2.4rem 1.8rem 0;list-style:none}
 .nippo-belt__plate{display:block;width:15rem;height:15rem;padding:2.6rem;border-radius:50%;background:var(--n-white);box-shadow:inset 0 0 0 .8rem var(--n-white),inset 0 0 0 1.2rem var(--n-red)}
 .nippo-belt__plate img,.nippo-belt__plate svg{display:block;width:100%;height:100%;object-fit:contain}
+.nippo-belt__plate{transition:transform .2s ease}.nippo-belt a:hover{transform:scale(1.1) rotate(-6deg)}
 .nippo-belt__plate{isolation:isolate}.nippo-belt__plate img{mix-blend-mode:multiply}
 .nippo-belt__plate--yellow{box-shadow:inset 0 0 0 .8rem var(--n-white),inset 0 0 0 1.2rem var(--n-yellow)}
-.nippo-belt:hover .nippo-belt__track,.nippo-belt:focus-within .nippo-belt__track,.nippo-belt.is-paused .nippo-belt__track{animation-play-state:paused}
+.nippo-belt:hover .nippo-belt__track,.nippo-belt:focus-within .nippo-belt__track{animation-play-state:paused}
 .nippo-belt__toggle{position:absolute;right:1.6rem;bottom:1.2rem;z-index:2;min-width:4.4rem;min-height:4.4rem;padding:0 1.4rem;border:var(--n-line);border-radius:3rem;background:var(--n-yellow);color:var(--n-ink);font:700 1.4rem/1 var(--font-body-family);cursor:pointer}
 @keyframes nippo-belt{to{transform:translateX(-50%)}}
 
 /* Categories */
 .nippo-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem;margin:0;padding:0;list-style:none}
 .nippo-tiles li{grid-column:span 2}.nippo-tiles li:nth-child(-n+2){grid-column:span 3}
-.nippo-tile{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;height:100%;min-height:22rem;padding:2.4rem;border:var(--n-line);border-radius:var(--n-radius);text-decoration:none;overflow:hidden}
-.nippo-tile__name{display:block;font-family:var(--font-heading-family);font-size:clamp(2.2rem,2.1vw,3rem);line-height:1.1}
+.nippo-tile{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;height:100%;min-height:24rem;padding:2.4rem 3.2rem;border:.4rem solid var(--n-ink);transform:skewX(-4deg);text-decoration:none;overflow:hidden;position:relative;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease}
+.nippo-tile::before{content:"";position:absolute;inset:-40%;z-index:-1;background:repeating-conic-gradient(from 3deg at 68% 50%,rgb(255 255 255/.42) 0 6deg,transparent 6.2deg 17deg);transition:transform .5s ease}
+.nippo-tile.nippo-bg-white::before{background:radial-gradient(circle,var(--n-pink) 26%,transparent 30%) 0 0/2rem 2rem;mask-image:linear-gradient(250deg,#000 25%,transparent 62%)}
+.nippo-tile.nippo-bg-red::before,.nippo-tile.nippo-bg-black::before{opacity:.45}
+.nippo-tile>span{transform:skewX(4deg)}
+.nippo-tile:hover{transform:skewX(-4deg) translateY(-.4rem);box-shadow:0 .8rem 0 var(--n-ink)}
+.nippo-tile:hover::before{transform:rotate(17deg)}
+.nippo-tile__name{display:block;font-family:var(--font-heading-family);font-size:clamp(2rem,1.75vw,2.8rem);line-height:1.1}
 .nippo-tile__note{display:block;margin-top:.8rem;font-size:1.5rem;font-weight:700}
 .nippo-tile>span:first-child{flex:1 1 auto;min-width:0}
-.nippo-tile__art{flex:0 1 40%;min-width:9rem;max-width:20rem;transition:transform .2s ease}
+.nippo-tile__art{flex:0 1 44%;min-width:9rem;max-width:21rem;transition:transform .2s ease}
 .nippo-tile__art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:12%;border:var(--n-line);border-radius:50%;background:var(--n-white)}
 .nippo-tile__art svg{display:block;width:100%;height:auto}
-.nippo-tile:hover .nippo-tile__art{transform:scale(1.06) rotate(-3deg)}
+.nippo-tile:hover .nippo-tile__art{transform:skewX(4deg) scale(1.12) rotate(-6deg)}
 
 /* Products */
 .nippo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.8rem 1.6rem;margin:0;padding:0;list-style:none}
@@ -93,6 +140,13 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .nippo-grid product-component,.nippo-rail product-component,.nippo-grid .card-wrapper,.nippo-rail .card-wrapper{display:block;width:100%;height:100%}
 .nippo-grid .card,.nippo-rail .card{height:100%}
 
+/* Scroll entrance: only moves, so the content is always visible */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .nippo-tiles>li,.nippo-grid>li{animation:nippo-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .nippo-tiles>li:nth-child(even),.nippo-grid>li:nth-child(even){--r:2deg}
+}}
+@keyframes nippo-in{from{transform:translateY(5rem) rotate(var(--r,-2deg))}}
+
 /* Split panel: kits and story */
 .nippo-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4.8rem}
 .nippo-split__art{display:flex;justify-content:center}
@@ -101,8 +155,13 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .nippo-kit-list{display:flex;flex-wrap:wrap;gap:.8rem 2.4rem;margin:2rem 0 0;padding:0;list-style:none;font-size:1.7rem;font-weight:700}
 .nippo-kit-list li::before{content:"";display:inline-block;width:1.2rem;height:1.2rem;margin-right:.8rem;border-radius:50%;background:var(--n-red)}
 
-@media screen and (max-width:1199px){.nippo-scene__cloud{display:none}}
 @media screen and (max-width:989px){
+  .nippo-hero__page{--u:calc(var(--w)/900);grid-template-columns:100%}
+  .nippo-hero__copy{margin:1rem 1rem 0;padding:3.2rem 2.4rem 6rem}
+  .nippo-hero__copy::before,.nippo-hero__copy::after{clip-path:polygon(0 0,100% 0,100% calc(100% - 3.6rem),0 100%)}
+  .nippo-hero__copy::after{inset:.4rem}
+  .nippo-hero__title{max-width:11.5ch;font-size:clamp(3.8rem,11.6cqw,7.6rem)}
+  .nippo-hero__art{margin-top:-2.2rem}
   .nippo-tiles li,.nippo-tiles li:nth-child(-n+2){grid-column:span 3}
   .nippo-tiles li:last-child:nth-child(odd){grid-column:span 6}
   .nippo-grid{grid-template-columns:repeat(3,1fr)}
@@ -111,13 +170,6 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
   .nippo-section{padding:4rem 0}
   .nippo-wrap{padding:0 1.5rem}
   .nippo-logo{width:16.5rem}
-  .nippo-hero__stage{min-height:0}
-  .nippo-hero__copy{padding-top:4rem;padding-bottom:40rem}
-  .nippo-hero__title{max-width:none;font-size:clamp(3.8rem,12.4vw,6rem)}
-  .nippo-hero__copy .nippo-text{font-size:1.7rem}
-  .nippo-scene__back{top:auto;height:44rem}
-  .nippo-scene__front{height:13rem}
-  .nippo-scene__mascot{width:27rem;right:calc(50% - 13.5rem);bottom:6.5rem}
   .nippo-actions .nippo-btn{flex:1 1 100%}
   .nippo-belt__plate{width:11rem;height:11rem;padding:2rem}
   .nippo-tiles{gap:1.2rem}
@@ -129,11 +181,13 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
   .nippo-tile__name{font-size:2rem}
   .nippo-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1.2rem}
   .nippo-split{grid-template-columns:1fr;gap:2.4rem}
-  .nippo-split__art svg{max-width:26rem}
+  .nippo-split__art>svg{max-width:26rem}
+  .nippo-kit{width:26rem;margin-top:1.6rem}
+  .nippo-section.nippo-bg-white{background-image:linear-gradient(235deg,rgb(255 255 255/.2),var(--n-white) 9rem),radial-gradient(circle,var(--n-yellow) 26%,transparent 30%)}
   .nippo-empty{gap:1.6rem;padding:1.6rem}.nippo-empty svg{width:8rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .nippo-scene__mascot,.nippo-belt__track{animation:none}
+  .nippo-hero *,.nippo-kit__orb,.nippo-head__sfx{animation:none!important}
   .nippo-belt{overflow-x:auto}.nippo-belt__set[aria-hidden],.nippo-belt__toggle{display:none}
-  .nippo-btn,.nippo-tile__art,.product-card-wrapper .card{transition:none}
+  .nippo-btn,.nippo-tile,.nippo-tile::before,.nippo-tile__art,.nippo-belt__plate,.product-card-wrapper .card{transition:none}
 }

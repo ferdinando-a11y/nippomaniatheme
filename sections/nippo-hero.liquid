@@ -1,17 +1,8 @@
 {%- assign belt = section.settings.collection -%}
 {%- assign belt_count = belt.products_count | default: 0 -%}
-<div class="nippo-hero{% if section.settings.image != blank %} nippo-hero--image{% endif %}">
-  <div class="nippo-hero__stage">
-    {%- if section.settings.image != blank -%}
-      {{
-        section.settings.image
-        | image_url: width: 2400
-        | image_tag: class: 'nippo-hero__image', widths: '600, 1000, 1500, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high'
-      }}
-    {%- else -%}
-      {%- render 'nippo-scene' -%}
-    {%- endif -%}
-    <div class="nippo-wrap nippo-hero__copy">
+<nippo-hero class="nippo-hero">
+  <div class="nippo-hero__page">
+    <div class="nippo-hero__copy">
       <h2 class="nippo-hero__title">{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.text != blank -%}
         <div class="nippo-text">{{ section.settings.text }}</div>
@@ -29,9 +20,27 @@
         {%- endif -%}
       </div>
     </div>
+    <div class="nippo-hero__art">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag: class: 'nippo-hero__image', widths: '600, 900, 1200, 1800', sizes: '(min-width: 990px) 56vw, 100vw', loading: 'eager', fetchpriority: 'high'
+        }}
+      {%- else -%}
+        {%- render 'nippo-manga' -%}
+        {%- assign motifs = 'sakura,onigiri,girella,pesce,onda' | split: ',' -%}
+        {%- for motif in motifs -%}
+          {%- assign orb_class = 'nippo-hero__orb nippo-hero__orb--' | append: forloop.index -%}
+          {%- render 'nippo-orb', motif: motif, class: orb_class -%}
+        {%- endfor -%}
+        {%- render 'nippo-sfx', word: 'waku', class: 'nippo-hero__sfx nippo-hero__sfx--1' -%}
+        {%- render 'nippo-sfx', word: 'pari', class: 'nippo-hero__sfx nippo-hero__sfx--2' -%}
+      {%- endif -%}
+    </div>
   </div>
   {%- if section.settings.show_belt -%}
-    <nippo-belt class="nippo-belt" style="display:block;--belt-time:{{ section.settings.belt_time }}s">
+    <div class="nippo-belt" style="--belt-time:{{ section.settings.belt_time }}s">
       <div class="nippo-belt__track">
         {%- for copy in (1..2) -%}
           <ul class="nippo-belt__set" role="list" {% if copy == 2 %}aria-hidden="true"{% endif %}>
@@ -67,19 +76,18 @@
       <button
         class="nippo-belt__toggle"
         type="button"
-        aria-pressed="false"
         data-pause="{{ section.settings.pause_label | escape }}"
         data-play="{{ section.settings.play_label | escape }}"
       >
         {{- section.settings.pause_label | escape -}}
       </button>
-    </nippo-belt>
+    </div>
   {%- endif -%}
-</div>
+</nippo-hero>
 <script>
-  if (!customElements.get('nippo-belt')) {
+  if (!customElements.get('nippo-hero')) {
     customElements.define(
-      'nippo-belt',
+      'nippo-hero',
       class extends HTMLElement {
         connectedCallback() {
           const button = this.querySelector('button');
@@ -89,7 +97,6 @@
             const paused = this.classList.toggle('is-paused');
             button.textContent = paused ? button.dataset.play : button.dataset.pause;
           });
-          button.removeAttribute('aria-pressed');
         }
       }
     );
@@ -108,9 +115,9 @@
     { "type": "url", "id": "button_link", "label": "Link del primo pulsante" },
     { "type": "text", "id": "button_label_2", "label": "Secondo pulsante" },
     { "type": "url", "id": "button_link_2", "label": "Link del secondo pulsante" },
-    { "type": "image_picker", "id": "image", "label": "Immagine", "info": "Sostituisce l'illustrazione con la mascotte." },
+    { "type": "image_picker", "id": "image", "label": "Immagine", "info": "Sostituisce le vignette con la mascotte." },
     { "type": "header", "content": "Nastro degli snack" },
-    { "type": "checkbox", "id": "show_belt", "label": "Mostra il nastro", "default": true },
+    { "type": "checkbox", "id": "show_belt", "label": "Mostra il nastro", "info": "Il pulsante del nastro ferma anche le animazioni del banner.", "default": true },
     { "type": "collection", "id": "collection", "label": "Collezione", "info": "Con meno di 6 prodotti il nastro mostra le illustrazioni." },
     { "type": "range", "id": "belt_time", "label": "Durata di un giro", "min": 20, "max": 100, "step": 5, "unit": "s", "default": 50 },
     { "type": "text", "id": "pause_label", "label": "Testo per fermare", "default": "Ferma" },

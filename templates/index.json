@@ -46,7 +46,7 @@
             "collection": "bevande",
             "name": "Bevande",
             "icon": "bevande",
-            "color": "white",
+            "color": "sky",
             "art": "icon",
             "empty_label": "In arrivo"
           }
@@ -57,7 +57,7 @@
             "collection": "caramelle",
             "name": "Caramelle",
             "icon": "caramelle",
-            "color": "black",
+            "color": "pink",
             "art": "icon",
             "empty_label": "In arrivo"
           }
@@ -68,7 +68,7 @@
             "collection": "kit-degustazione",
             "name": "Kit degustazione",
             "icon": "kit",
-            "color": "yellow",
+            "color": "white",
             "art": "icon",
             "empty_label": "In arrivo"
           }
@@ -83,7 +83,8 @@
       ],
       "settings": {
         "heading": "Di cosa hai voglia?",
-        "background": "white"
+        "background": "white",
+        "sfx": "none"
       }
     },
     "best": {
@@ -96,7 +97,8 @@
         "background": "white",
         "quick_add": true,
         "link_label": "Vedi tutti",
-        "empty_text": "Stiamo riempiendo gli scaffali. Torna a trovarci presto."
+        "empty_text": "Stiamo riempiendo gli scaffali. Torna a trovarci presto.",
+        "sfx": "mogu"
       }
     },
     "news": {
@@ -110,7 +112,8 @@
         "background": "red",
         "quick_add": true,
         "link_label": "Vedi tutte le novità",
-        "empty_text": "I prossimi arrivi sono in viaggio."
+        "empty_text": "I prossimi arrivi sono in viaggio.",
+        "sfx": "waku"
       }
     },
     "kit": {
