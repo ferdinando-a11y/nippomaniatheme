@@ -105,6 +105,13 @@
     "name": "t:settings_schema.typography.name",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "nippo_fonts",
+        "label": "Usa i caratteri NIPPOMANIA",
+        "info": "Se è attivo, i caratteri scelti qui sotto non vengono usati.",
+        "default": true
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.typography.settings.header__1.content"
       },

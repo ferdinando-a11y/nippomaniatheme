@@ -1,75 +1,169 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "nippo-hero",
+      "settings": {
+        "heading": "Il Giappone, uno snack alla volta",
+        "text": "<p>Dolci, caramelle e patatine arrivati dal Giappone, per chi ama anime, konbini e gusti mai provati.</p>",
+        "button_label": "Scopri gli snack",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "",
+        "show_belt": true,
+        "collection": "best-seller",
+        "belt_time": 50,
+        "pause_label": "Ferma",
+        "play_label": "Riparti"
+      }
+    },
+    "categories": {
+      "type": "nippo-categories",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "c1": {
+          "type": "category",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "collection": "snack-dolci",
+            "name": "Snack dolci",
+            "icon": "dolci",
+            "color": "yellow",
+            "art": "icon",
+            "empty_label": "In arrivo"
           }
         },
-        "button": {
-          "type": "buttons",
+        "c2": {
+          "type": "category",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "collection": "snack-salati",
+            "name": "Snack salati",
+            "icon": "salati",
+            "color": "red",
+            "art": "icon",
+            "empty_label": "In arrivo"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": "bevande",
+            "name": "Bevande",
+            "icon": "bevande",
+            "color": "white",
+            "art": "icon",
+            "empty_label": "In arrivo"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": "caramelle",
+            "name": "Caramelle",
+            "icon": "caramelle",
+            "color": "black",
+            "art": "icon",
+            "empty_label": "In arrivo"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "collection": "kit-degustazione",
+            "name": "Kit degustazione",
+            "icon": "kit",
+            "color": "yellow",
+            "art": "icon",
+            "empty_label": "In arrivo"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "heading": "Di cosa hai voglia?",
+        "background": "white"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "best": {
+      "type": "nippo-products",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "heading": "Best seller",
+        "collection": "best-seller",
+        "limit": 8,
+        "layout": "grid",
+        "background": "white",
+        "quick_add": true,
+        "link_label": "Vedi tutti",
+        "empty_text": "Stiamo riempiendo gli scaffali. Torna a trovarci presto."
+      }
+    },
+    "news": {
+      "type": "nippo-products",
+      "settings": {
+        "heading": "Novità dal Giappone",
+        "text": "<p>Gli ultimi arrivi, appena messi sullo scaffale.</p>",
+        "collection": "novita-dal-giappone",
+        "limit": 10,
+        "layout": "rail",
+        "background": "red",
+        "quick_add": true,
+        "link_label": "Vedi tutte le novità",
+        "empty_text": "I prossimi arrivi sono in viaggio."
+      }
+    },
+    "kit": {
+      "type": "nippo-panel",
+      "blocks": {
+        "k1": {
+          "type": "point",
+          "settings": {
+            "text": "Dolci"
+          }
+        },
+        "k2": {
+          "type": "point",
+          "settings": {
+            "text": "Salati"
+          }
+        },
+        "k3": {
+          "type": "point",
+          "settings": {
+            "text": "Caramelle"
+          }
+        },
+        "k4": {
+          "type": "point",
+          "settings": {
+            "text": "Bevande"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ],
+      "settings": {
+        "heading": "Kit snack giapponesi",
+        "text": "<p>Un assaggio di Giappone in una scatola sola, da aprire da soli o con gli amici. Li stiamo preparando: arrivano presto.</p>",
+        "art": "kit",
+        "background": "yellow",
+        "collection": "kit-degustazione",
+        "button_label": "Vedi i kit",
+        "alt_label": "Scrivici che kit vorresti",
+        "alt_link": "/pages/contact"
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "categories",
+    "best",
+    "news",
+    "kit"
   ]
 }

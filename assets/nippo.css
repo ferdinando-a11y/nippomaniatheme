@@ -1,0 +1,139 @@
+/* NIPPOMANIA brand layer, loaded after base.css */
+:root{--n-red:#d7000f;--n-ink:#141414;--n-yellow:#ffd400;--n-white:#fff;--n-line:.3rem solid var(--n-ink);--n-radius:1.8rem}
+h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
+.nippo-wrap{max-width:var(--page-width);margin:0 auto;padding:0 5rem}
+.nippo-section{padding:5.6rem 0}
+.nippo-title{margin:0;font-family:var(--font-heading-family);font-size:clamp(2.8rem,4.4vw,5rem);line-height:1.08;letter-spacing:-.01em;color:inherit}
+.nippo-text{margin:1.2rem 0 0;max-width:58ch;font-size:1.7rem;line-height:1.6;text-wrap:pretty}
+.nippo-text p{margin:0 0 1em}.nippo-text p:last-child{margin:0}
+.nippo-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.6rem 3.2rem;margin-bottom:3.2rem}
+.nippo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:5.2rem;padding:1rem 2.8rem;border:var(--n-line);border-radius:4rem;background:var(--n-yellow);color:var(--n-ink);font-size:1.7rem;font-weight:700;line-height:1.2;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.nippo-btn:hover{transform:translateY(-.2rem);box-shadow:0 .4rem 0 var(--n-ink)}
+.nippo-btn:active{transform:none;box-shadow:none}
+.nippo-btn--light{background:var(--n-white)}
+.nippo-link{color:inherit;font-weight:700;font-size:1.6rem;text-underline-offset:.5rem;text-decoration-thickness:.2rem;padding:1rem 0}
+.nippo-btn:focus-visible,.nippo-link:focus-visible,.nippo-tile:focus-visible,.nippo-belt a:focus-visible,.nippo-belt__toggle:focus-visible{outline:.3rem solid var(--n-ink);outline-offset:.3rem;box-shadow:0 0 0 .3rem var(--n-white)}
+.nippo-bg-red{background:var(--n-red);color:var(--n-white)}
+.nippo-bg-yellow{background:var(--n-yellow);color:var(--n-ink)}
+.nippo-bg-black{background:var(--n-ink);color:var(--n-white)}
+.nippo-bg-white{background:var(--n-white);color:var(--n-ink)}
+
+/* Header, footer and Dawn components */
+.nippo-logo{display:block;width:21rem;height:auto}
+.header__heading-link .nippo-logo{color:var(--n-ink)}
+.header__menu-item{font-weight:700;font-size:1.5rem}
+.announcement-bar__message{font-weight:700;letter-spacing:0}
+.section-header .header-wrapper--border-bottom{border-bottom:var(--n-line)}
+.product-card-wrapper .card__heading{font-family:var(--font-body-family);font-weight:700;font-size:1.5rem;line-height:1.35}
+.product-card-wrapper .price{font-size:1.8rem;font-weight:700}
+.product-card-wrapper .card{transition:transform .15s ease}
+.product-card-wrapper:hover .card{transform:translateY(-.4rem)}
+.product__description h3{font-size:1.8rem;margin:2.4rem 0 .6rem}
+.product__description p{margin:0 0 1rem}
+.product__info-container .price{font-size:2.4rem;font-weight:700}
+.nippo-footer-brand .nippo-logo{width:26rem;max-width:100%}
+.footer .nippo-logo{color:var(--n-white)}
+.footer .footer-block--newsletter{align-items:center;justify-content:space-between;gap:1.6rem 3.2rem;margin-top:4rem}
+.footer .footer-block--newsletter .footer-block__heading{margin:0;text-align:left}
+.footer .footer-block--newsletter .footer-block__newsletter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 3.2rem;width:100%;text-align:left}
+.footer{border-top:var(--n-line)}
+.footer .footer-block__heading{font-family:var(--font-heading-family)}
+
+/* Hero */
+.nippo-hero{position:relative;overflow:hidden;background:var(--n-red);color:var(--n-white)}
+.nippo-hero__stage{position:relative;display:flex;min-height:min(76rem,calc(100vh - 14rem))}
+.nippo-hero__copy{position:relative;z-index:3;width:100%;padding-top:7.2rem;padding-bottom:22rem}
+.nippo-hero__title{margin:0;max-width:min(46vw,70rem);font-family:var(--font-heading-family);font-size:clamp(4rem,6vw,8.8rem);line-height:1;letter-spacing:-.02em;color:inherit}
+.nippo-hero__copy .nippo-text{margin-top:2rem;max-width:38ch;font-size:2rem;font-weight:500}
+.nippo-actions{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:2.8rem}
+.nippo-hero__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nippo-hero--image .nippo-hero__copy{padding-bottom:7.2rem}
+.nippo-hero--image .nippo-hero__stage::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(20 20 20/.75),rgb(20 20 20/.1))}
+.nippo-scene{position:absolute;inset:0}
+.nippo-scene svg{display:block;position:absolute}
+.nippo-scene__back{inset:0;width:100%;height:100%}
+.nippo-scene__front{left:0;bottom:-.4rem;width:100%;height:21rem}
+.nippo-scene__mascot{width:min(36vw,48rem);right:8%;bottom:9rem;animation:nippo-bob 4s ease-in-out infinite}
+@keyframes nippo-bob{50%{transform:translateY(-1.4rem) rotate(-2deg)}}
+
+/* Conveyor belt */
+.nippo-belt{position:relative;z-index:4;border-block:var(--n-line);background:var(--n-ink);overflow:hidden}
+.nippo-belt__track{display:flex;width:max-content;animation:nippo-belt var(--belt-time,50s) linear infinite}
+.nippo-belt__set{display:flex;gap:2.4rem;margin:0;padding:1.8rem 2.4rem 1.8rem 0;list-style:none}
+.nippo-belt__plate{display:block;width:15rem;height:15rem;padding:2.6rem;border-radius:50%;background:var(--n-white);box-shadow:inset 0 0 0 .8rem var(--n-white),inset 0 0 0 1.2rem var(--n-red)}
+.nippo-belt__plate img,.nippo-belt__plate svg{display:block;width:100%;height:100%;object-fit:contain}
+.nippo-belt__plate{isolation:isolate}.nippo-belt__plate img{mix-blend-mode:multiply}
+.nippo-belt__plate--yellow{box-shadow:inset 0 0 0 .8rem var(--n-white),inset 0 0 0 1.2rem var(--n-yellow)}
+.nippo-belt:hover .nippo-belt__track,.nippo-belt:focus-within .nippo-belt__track,.nippo-belt.is-paused .nippo-belt__track{animation-play-state:paused}
+.nippo-belt__toggle{position:absolute;right:1.6rem;bottom:1.2rem;z-index:2;min-width:4.4rem;min-height:4.4rem;padding:0 1.4rem;border:var(--n-line);border-radius:3rem;background:var(--n-yellow);color:var(--n-ink);font:700 1.4rem/1 var(--font-body-family);cursor:pointer}
+@keyframes nippo-belt{to{transform:translateX(-50%)}}
+
+/* Categories */
+.nippo-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem;margin:0;padding:0;list-style:none}
+.nippo-tiles li{grid-column:span 2}.nippo-tiles li:nth-child(-n+2){grid-column:span 3}
+.nippo-tile{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;height:100%;min-height:22rem;padding:2.4rem;border:var(--n-line);border-radius:var(--n-radius);text-decoration:none;overflow:hidden}
+.nippo-tile__name{display:block;font-family:var(--font-heading-family);font-size:clamp(2.2rem,2.1vw,3rem);line-height:1.1}
+.nippo-tile__note{display:block;margin-top:.8rem;font-size:1.5rem;font-weight:700}
+.nippo-tile>span:first-child{flex:1 1 auto;min-width:0}
+.nippo-tile__art{flex:0 1 40%;min-width:9rem;max-width:20rem;transition:transform .2s ease}
+.nippo-tile__art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:12%;border:var(--n-line);border-radius:50%;background:var(--n-white)}
+.nippo-tile__art svg{display:block;width:100%;height:auto}
+.nippo-tile:hover .nippo-tile__art{transform:scale(1.06) rotate(-3deg)}
+
+/* Products */
+.nippo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.8rem 1.6rem;margin:0;padding:0;list-style:none}
+.nippo-rail{display:flex;gap:1.6rem;margin:0;padding:.6rem .2rem 1.6rem;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:var(--n-yellow) transparent}
+.nippo-rail li{flex:0 0 min(26rem,64vw);scroll-snap-align:start}
+.nippo-empty{display:flex;align-items:center;gap:2.4rem;padding:2.4rem;border:.3rem dashed currentColor;border-radius:var(--n-radius);font-size:1.7rem}
+.nippo-empty svg{flex:none;width:12rem;height:auto}
+.nippo-empty p{margin:0}
+
+/* Equal height cards */
+.nippo-grid>li,.nippo-rail>li{display:flex}
+.nippo-grid product-component,.nippo-rail product-component,.nippo-grid .card-wrapper,.nippo-rail .card-wrapper{display:block;width:100%;height:100%}
+.nippo-grid .card,.nippo-rail .card{height:100%}
+
+/* Split panel: kits and story */
+.nippo-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4.8rem}
+.nippo-split__art{display:flex;justify-content:center}
+.nippo-split__art svg,.nippo-split__art img{display:block;width:100%;max-width:46rem;height:auto}
+.nippo-split__art img{border:var(--n-line);border-radius:var(--n-radius)}
+.nippo-kit-list{display:flex;flex-wrap:wrap;gap:.8rem 2.4rem;margin:2rem 0 0;padding:0;list-style:none;font-size:1.7rem;font-weight:700}
+.nippo-kit-list li::before{content:"";display:inline-block;width:1.2rem;height:1.2rem;margin-right:.8rem;border-radius:50%;background:var(--n-red)}
+
+@media screen and (max-width:1199px){.nippo-scene__cloud{display:none}}
+@media screen and (max-width:989px){
+  .nippo-tiles li,.nippo-tiles li:nth-child(-n+2){grid-column:span 3}
+  .nippo-tiles li:last-child:nth-child(odd){grid-column:span 6}
+  .nippo-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media screen and (max-width:749px){
+  .nippo-section{padding:4rem 0}
+  .nippo-wrap{padding:0 1.5rem}
+  .nippo-logo{width:16.5rem}
+  .nippo-hero__stage{min-height:0}
+  .nippo-hero__copy{padding-top:4rem;padding-bottom:40rem}
+  .nippo-hero__title{max-width:none;font-size:clamp(3.8rem,12.4vw,6rem)}
+  .nippo-hero__copy .nippo-text{font-size:1.7rem}
+  .nippo-scene__back{top:auto;height:44rem}
+  .nippo-scene__front{height:13rem}
+  .nippo-scene__mascot{width:27rem;right:calc(50% - 13.5rem);bottom:6.5rem}
+  .nippo-actions .nippo-btn{flex:1 1 100%}
+  .nippo-belt__plate{width:11rem;height:11rem;padding:2rem}
+  .nippo-tiles{gap:1.2rem}
+  .nippo-tile{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;min-height:0;padding:1.6rem}
+  .nippo-tile>span:first-child{flex:none}
+  .nippo-tile__art{flex:none;width:100%;max-width:12rem;align-self:center}
+  .nippo-tiles li:last-child:nth-child(odd) .nippo-tile{flex-direction:row;align-items:center;justify-content:space-between}
+  .nippo-tiles li:last-child:nth-child(odd) .nippo-tile__art{align-self:auto}
+  .nippo-tile__name{font-size:2rem}
+  .nippo-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1.2rem}
+  .nippo-split{grid-template-columns:1fr;gap:2.4rem}
+  .nippo-split__art svg{max-width:26rem}
+  .nippo-empty{gap:1.6rem;padding:1.6rem}.nippo-empty svg{width:8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .nippo-scene__mascot,.nippo-belt__track{animation:none}
+  .nippo-belt{overflow-x:auto}.nippo-belt__set[aria-hidden],.nippo-belt__toggle{display:none}
+  .nippo-btn,.nippo-tile__art,.product-card-wrapper .card{transition:none}
+}

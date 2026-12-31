@@ -1,0 +1,92 @@
+{%- assign collection = section.settings.collection -%}
+{%- assign count = collection.products_count | default: 0 -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.quick_add -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{%- liquid
+  assign quick_add = 'none'
+  if section.settings.quick_add
+    assign quick_add = 'standard'
+  endif
+-%}
+{%- case section.settings.background -%}
+  {%- when 'red' -%}
+    {%- assign scheme = 'scheme-3' -%}
+  {%- when 'black' -%}
+    {%- assign scheme = 'scheme-4' -%}
+  {%- when 'yellow' -%}
+    {%- assign scheme = 'scheme-5' -%}
+  {%- else -%}
+    {%- assign scheme = 'scheme-1' -%}
+{%- endcase -%}
+<div class="nippo-section color-{{ scheme }} nippo-bg-{{ section.settings.background }}">
+  <div class="nippo-wrap">
+    <div class="nippo-head">
+      <div>
+        <h2 class="nippo-title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="nippo-text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if count > 0 and section.settings.link_label != blank -%}
+        <a class="nippo-link" href="{{ collection.url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    {%- if count > 0 -%}
+      <ul
+        class="nippo-{{ section.settings.layout }}"
+        role="list"
+        {% if section.settings.layout == 'rail' %}
+          tabindex="0" aria-label="{{ section.settings.heading | escape }}"
+        {% endif %}
+      >
+        {%- for product in collection.products limit: section.settings.limit -%}
+          <li>
+            {%- render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'square',
+              section_id: section.id,
+              quick_add: quick_add,
+              product_view_context: 'collection'
+            -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="nippo-empty">
+        {%- render 'nippo-mascot' -%}
+        <p>{{ section.settings.empty_text | escape }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Prodotti NIPPOMANIA",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Best seller" },
+    { "type": "richtext", "id": "text", "label": "Testo" },
+    { "type": "collection", "id": "collection", "label": "Collezione" },
+    { "type": "range", "id": "limit", "label": "Numero di prodotti", "min": 4, "max": 16, "step": 1, "default": 8 },
+    {
+      "type": "select", "id": "layout", "label": "Disposizione", "default": "grid",
+      "options": [{ "value": "grid", "label": "Griglia" }, { "value": "rail", "label": "Scorrimento orizzontale" }]
+    },
+    {
+      "type": "select", "id": "background", "label": "Sfondo", "default": "white",
+      "options": [{ "value": "white", "label": "Bianco" }, { "value": "yellow", "label": "Giallo" }, { "value": "red", "label": "Rosso" }, { "value": "black", "label": "Nero" }]
+    },
+    { "type": "checkbox", "id": "quick_add", "label": "Mostra il pulsante Aggiungi al carrello", "default": true },
+    { "type": "text", "id": "link_label", "label": "Testo del link", "default": "Vedi tutti" },
+    { "type": "text", "id": "empty_text", "label": "Testo se non ci sono prodotti", "default": "Stiamo riempiendo gli scaffali. Torna a trovarci presto." }
+  ],
+  "presets": [{ "name": "Prodotti NIPPOMANIA" }]
+}
+{% endschema %}

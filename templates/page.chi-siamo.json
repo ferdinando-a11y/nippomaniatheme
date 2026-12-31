@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "intro": {
+      "type": "nippo-panel",
+      "settings": {
+        "heading": "Ciao, siamo NIPPOMANIA",
+        "text": "<p>Vendiamo online snack, dolci e caramelle dal Giappone, per chi ama gli anime, la cultura giapponese e i gusti fuori dal comune.</p>",
+        "art": "mascot",
+        "background": "red",
+        "collection": "",
+        "alt_label": "Scopri gli snack",
+        "alt_link": "shopify://collections/all"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "main"
+  ]
+}
