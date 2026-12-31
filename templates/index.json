@@ -160,11 +160,22 @@
         "alt_label": "Scrivici che kit vorresti",
         "alt_link": "/pages/contact"
       }
+    },
+    "shipping": {
+      "type": "nippo-strip",
+      "settings": {
+        "heading": "Spedizione gratis da 59 €",
+        "text": "<p>Sotto i 59 € costa 5,90 €. Spediamo in tutta Italia.</p>",
+        "button_label": "Come spediamo",
+        "button_link": "/pages/spedizioni",
+        "background": "sky"
+      }
     }
   },
   "order": [
     "hero",
     "categories",
+    "shipping",
     "best",
     "news",
     "kit"

@@ -10,6 +10,7 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
 .nippo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:5.2rem;padding:1rem 2.8rem;border:var(--n-line);border-radius:4rem;background:var(--n-yellow);color:var(--n-ink);font-size:1.7rem;font-weight:700;line-height:1.2;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
 .nippo-btn:hover{transform:translateY(-.2rem);box-shadow:0 .4rem 0 var(--n-ink)}
 .nippo-btn:active{transform:none;box-shadow:none}
+button.nippo-btn{font-family:inherit;cursor:pointer}
 .nippo-btn--light{background:var(--n-white)}
 .nippo-link{color:inherit;font-weight:700;font-size:1.6rem;text-underline-offset:.5rem;text-decoration-thickness:.2rem;padding:1rem 0}
 .nippo-btn:focus-visible,.nippo-link:focus-visible,.nippo-tile:focus-visible,.nippo-belt a:focus-visible,.nippo-belt__toggle:focus-visible{outline:.3rem solid var(--n-ink);outline-offset:.3rem;box-shadow:0 0 0 .3rem var(--n-white)}
@@ -191,4 +192,26 @@ h1,h2,h3,.h0,.h1,.h2,.h3,.hxl{text-wrap:balance}
   .nippo-hero *,.nippo-kit__orb,.nippo-head__sfx{animation:none!important}
   .nippo-belt{overflow-x:auto}.nippo-belt__set[aria-hidden],.nippo-belt__toggle{display:none}
   .nippo-btn,.nippo-tile,.nippo-tile::before,.nippo-tile__art,.nippo-belt__plate,.product-card-wrapper .card{transition:none}
+}
+
+/* Free shipping strip */
+.nippo-strip{border-block:var(--n-line);overflow:hidden}
+.nippo-strip__in{display:flex;align-items:center;gap:2.4rem 4rem;padding-top:2.4rem;padding-bottom:2.4rem}
+.nippo-strip .nippo-mascot{flex:none;width:15rem;height:auto;margin-block:-1rem}
+.nippo-strip__copy{flex:1 1 auto}
+.nippo-strip .nippo-text{margin-top:.6rem}
+.nippo-strip .nippo-btn{flex:none}
+
+/* Withdrawal form */
+.nippo-withdrawal [hidden]{display:none!important}
+.nippo-withdrawal .field{margin-bottom:1.6rem}
+.nippo-withdrawal__check{padding:2.4rem;border:var(--n-line);border-radius:var(--n-radius);background:var(--n-white)}
+.nippo-withdrawal__check h2{margin:0}
+.nippo-withdrawal__check dt{font-weight:700}
+.nippo-withdrawal__check dd{margin:0 0 1.2rem;overflow-wrap:anywhere}
+@media screen and (max-width:749px){
+  .nippo-strip__in{flex-wrap:wrap;gap:1.6rem}
+  .nippo-strip .nippo-mascot{width:9rem;margin:0}
+  .nippo-strip__copy{flex:1 1 0}
+  .nippo-strip .nippo-btn{flex:1 1 100%}
 }
