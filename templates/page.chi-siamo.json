@@ -1,10 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
       "type": "nippo-panel",
       "settings": {
-        "heading": "Ciao, siamo NIPPOMANIA",
-        "text": "<p>Vendiamo online snack, dolci e caramelle dal Giappone, per chi ama gli anime, la cultura giapponese e i gusti fuori dal comune.</p>",
+        "heading": "Da Tokyo, dritto a casa tua",
+        "text": "<p>Siamo NIPPOMANIA: importiamo snack, dolci e caramelle direttamente da Tokyo, per chi ama gli anime, la cultura giapponese e i gusti mai provati.</p>",
         "art": "mascot",
         "background": "red",
         "collection": "",
