@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
@@ -40,6 +49,7 @@
         "note"
       ],
       "settings": {
+        "company_line": "Feri Media Agency S.r.l.s., Via Mergellina 220, Napoli. P. IVA 10968931211",
         "color_scheme": "scheme-4",
         "newsletter_enable": true,
         "newsletter_heading": "Le novità dal Giappone, via email",
@@ -51,8 +61,7 @@
         "show_policy": true,
         "margin_top": 0,
         "padding_top": 56,
-        "padding_bottom": 36,
-        "company_line": "Feri Media Agency S.r.l.s., Via Mergellina 220, Napoli. P. IVA 10968931211"
+        "padding_bottom": 36
       }
     }
   },
