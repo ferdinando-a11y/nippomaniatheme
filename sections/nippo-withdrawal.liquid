@@ -1,0 +1,111 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+<div class="nippo-section nippo-withdrawal">
+  <div class="page-width page-width--narrow">
+    <nippo-withdrawal>
+      {%- form 'contact', id: 'WithdrawalForm', class: 'isolate' -%}
+        {%- if form.posted_successfully? -%}
+          <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+            {{- 'icon-success.svg' | inline_asset_content -}}
+            {{ section.settings.success | escape }}
+          </h2>
+        {%- else -%}
+          {%- if form.errors -%}
+            <p class="form__message" role="alert">
+              {{- 'icon-error.svg' | inline_asset_content -}}
+              {{ form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email }}
+            </p>
+          {%- endif -%}
+          <input type="hidden" name="contact[Richiesta]" value="RECESSO DAL CONTRATTO">
+          <div data-step="fields">
+            <div class="field">
+              <input class="field__input" type="text" id="Withdrawal-name" name="contact[Nome e cognome]" autocomplete="name" placeholder="Nome e cognome" required>
+              <label class="field__label" for="Withdrawal-name">Nome e cognome</label>
+            </div>
+            <div class="field">
+              <input class="field__input" type="email" id="Withdrawal-email" name="contact[email]" autocomplete="email" placeholder="Email per la conferma" required>
+              <label class="field__label" for="Withdrawal-email">Email per la conferma</label>
+            </div>
+            <div class="field">
+              <input class="field__input" type="text" id="Withdrawal-order" name="contact[Numero ordine]" placeholder="Numero dell'ordine" required>
+              <label class="field__label" for="Withdrawal-order">Numero dell'ordine</label>
+            </div>
+            <div class="field">
+              <textarea class="text-area field__input" rows="4" id="Withdrawal-items" name="contact[Prodotti]" placeholder="Prodotti da restituire"></textarea>
+              <label class="field__label" for="Withdrawal-items">Prodotti (vuoto se è tutto l'ordine)</label>
+            </div>
+          </div>
+          <div class="nippo-withdrawal__check" data-step="check" tabindex="-1" hidden>
+            <h2>Controlla e conferma</h2>
+            <p>Dichiaro di voler recedere dal contratto di vendita per questo ordine:</p>
+            <dl></dl>
+          </div>
+          <div class="nippo-actions">
+            <button type="button" class="nippo-btn nippo-btn--light" data-back hidden>Modifica</button>
+            <button type="button" class="nippo-btn" data-next hidden>Continua</button>
+            <button type="submit" class="nippo-btn" data-send>Conferma recesso</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </nippo-withdrawal>
+  </div>
+</div>
+<script>
+  if (!customElements.get('nippo-withdrawal')) {
+    customElements.define(
+      'nippo-withdrawal',
+      class extends HTMLElement {
+        connectedCallback() {
+          const form = this.querySelector('form');
+          const get = (name) => this.querySelector(`[data-${name}]`);
+          const next = get('next');
+          if (!form || !next) return;
+          const fields = this.querySelector('[data-step="fields"]');
+          const check = this.querySelector('[data-step="check"]');
+          const show = (confirming) => {
+            fields.hidden = confirming;
+            check.hidden = !confirming;
+            next.hidden = confirming;
+            get('back').hidden = !confirming;
+            get('send').hidden = !confirming;
+          };
+          const advance = () => {
+            if (!form.reportValidity()) return;
+            const list = check.querySelector('dl');
+            list.replaceChildren();
+            fields.querySelectorAll('.field__input').forEach((input) => {
+              const term = document.createElement('dt');
+              const value = document.createElement('dd');
+              term.textContent = input.placeholder;
+              value.textContent = input.value.trim() || "Tutto l'ordine";
+              list.append(term, value);
+            });
+            show(true);
+            check.focus();
+          };
+          next.addEventListener('click', advance);
+          get('back').addEventListener('click', () => show(false));
+          fields.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && event.target.tagName === 'INPUT') {
+              event.preventDefault();
+              advance();
+            }
+          });
+          show(false);
+        }
+      }
+    );
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Modulo di recesso",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "success", "label": "Messaggio dopo l'invio", "default": "Dichiarazione inviata. Ti mandiamo la conferma di ricevimento via email." }
+  ],
+  "presets": [{ "name": "Modulo di recesso" }]
+}
+{% endschema %}
