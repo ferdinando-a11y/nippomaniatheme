@@ -1,0 +1,128 @@
+{%- assign belt = section.settings.collection -%}
+{%- assign belt_count = belt.products_count | default: 0 -%}
+<nippo-hero class="nippo-hero">
+  <div class="nippo-hero__page">
+    <div class="nippo-hero__copy">
+      <h2 class="nippo-hero__title">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="nippo-text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="nippo-actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="nippo-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank and section.settings.button_link_2 != blank -%}
+          <a class="nippo-btn nippo-btn--light" href="{{ section.settings.button_link_2 }}">
+            {{- section.settings.button_label_2 | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="nippo-hero__art">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag: class: 'nippo-hero__image', widths: '600, 900, 1200, 1800', sizes: '(min-width: 990px) 56vw, 100vw', loading: 'eager', fetchpriority: 'high'
+        }}
+      {%- else -%}
+        {%- render 'nippo-manga' -%}
+        {%- assign motifs = 'sakura,onigiri,girella,pesce,onda' | split: ',' -%}
+        {%- for motif in motifs -%}
+          {%- assign orb_class = 'nippo-hero__orb nippo-hero__orb--' | append: forloop.index -%}
+          {%- render 'nippo-orb', motif: motif, class: orb_class -%}
+        {%- endfor -%}
+        {%- render 'nippo-sfx', word: 'waku', class: 'nippo-hero__sfx nippo-hero__sfx--1' -%}
+        {%- render 'nippo-sfx', word: 'pari', class: 'nippo-hero__sfx nippo-hero__sfx--2' -%}
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.show_belt -%}
+    <div class="nippo-belt" style="--belt-time:{{ section.settings.belt_time }}s">
+      <div class="nippo-belt__track">
+        {%- for copy in (1..2) -%}
+          <ul class="nippo-belt__set" role="list" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+            {%- if belt_count > 5 -%}
+              {%- for product in belt.products limit: 14 -%}
+                {%- if product.featured_image -%}
+                  <li>
+                    <a
+                      class="nippo-belt__plate{% cycle '', ' nippo-belt__plate--yellow' %}"
+                      href="{{ product.url }}"
+                      {% if copy == 2 %}
+                        tabindex="-1"
+                      {% endif %}
+                    >
+                      {{ product.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '150px', alt: product.title }}
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign icons = 'dolci,salati,bevande,caramelle,kit,dolci,salati,bevande,caramelle,kit,dolci,salati' | split: ',' -%}
+              {%- for icon in icons -%}
+                <li>
+                  <span class="nippo-belt__plate{% cycle '', ' nippo-belt__plate--yellow' %}">
+                    {%- render 'nippo-icon', icon: icon -%}
+                  </span>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+      <button
+        class="nippo-belt__toggle"
+        type="button"
+        data-pause="{{ section.settings.pause_label | escape }}"
+        data-play="{{ section.settings.play_label | escape }}"
+      >
+        {{- section.settings.pause_label | escape -}}
+      </button>
+    </div>
+  {%- endif -%}
+</nippo-hero>
+<script>
+  if (!customElements.get('nippo-hero')) {
+    customElements.define(
+      'nippo-hero',
+      class extends HTMLElement {
+        connectedCallback() {
+          const button = this.querySelector('button');
+          if (!button || button.dataset.ready) return;
+          button.dataset.ready = 'true';
+          button.addEventListener('click', () => {
+            const paused = this.classList.toggle('is-paused');
+            button.textContent = paused ? button.dataset.play : button.dataset.pause;
+          });
+        }
+      }
+    );
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Banner NIPPOMANIA",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Il Giappone, uno snack alla volta" },
+    { "type": "richtext", "id": "text", "label": "Testo", "default": "<p>Dolci, caramelle e patatine arrivati dal Giappone.</p>" },
+    { "type": "text", "id": "button_label", "label": "Primo pulsante", "default": "Scopri gli snack" },
+    { "type": "url", "id": "button_link", "label": "Link del primo pulsante" },
+    { "type": "text", "id": "button_label_2", "label": "Secondo pulsante" },
+    { "type": "url", "id": "button_link_2", "label": "Link del secondo pulsante" },
+    { "type": "image_picker", "id": "image", "label": "Immagine", "info": "Sostituisce le vignette con la mascotte." },
+    { "type": "header", "content": "Nastro degli snack" },
+    { "type": "checkbox", "id": "show_belt", "label": "Mostra il nastro", "info": "Il pulsante del nastro ferma anche le animazioni del banner.", "default": true },
+    { "type": "collection", "id": "collection", "label": "Collezione", "info": "Con meno di 6 prodotti il nastro mostra le illustrazioni." },
+    { "type": "range", "id": "belt_time", "label": "Durata di un giro", "min": 20, "max": 100, "step": 5, "unit": "s", "default": 50 },
+    { "type": "text", "id": "pause_label", "label": "Testo per fermare", "default": "Ferma" },
+    { "type": "text", "id": "play_label", "label": "Testo per ripartire", "default": "Riparti" }
+  ],
+  "presets": [{ "name": "Banner NIPPOMANIA" }]
+}
+{% endschema %}

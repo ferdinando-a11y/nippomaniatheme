@@ -1,0 +1,43 @@
+{% doc %}
+  Renders an original glossy candy sphere with a small Japanese motif inside.
+
+  @param {string} motif - One of `sakura`, `onigiri`, `onda`, `girella`, `pesce`.
+  @param {string} [class] - Extra class for the svg element.
+
+  @example
+  {% render 'nippo-orb', motif: 'sakura' %}
+{% enddoc %}
+{%- liquid
+  case motif
+    when 'sakura'
+      assign fill = '#D7000F'
+    when 'onigiri'
+      assign fill = '#8CC26A'
+    when 'onda'
+      assign fill = '#2F8FD0'
+    when 'girella'
+      assign fill = '#FF8FB3'
+    else
+      assign fill = '#B79CF0'
+  endcase
+-%}
+<svg class="nippo-orb {{ class }}" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="54" fill="{{ fill }}"/>
+  <path d="M104.2 29A54 54 0 0 1 29 104.2Q84 90 104.2 29Z" fill="#141414" opacity=".2"/>
+  <g stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    {%- case motif -%}
+      {%- when 'sakura' -%}
+        <g fill="#fff">{%- for i in (0..4) -%}<path d="M60 62Q42 44 52 30l8 6 8-6q10 14-8 32Z" transform="rotate({{ i | times: 72 }} 60 62)"/>{%- endfor -%}</g><circle cx="60" cy="62" r="6" fill="#FFD400"/>
+      {%- when 'onigiri' -%}
+        <path d="M60 34q8 0 13 9l17 30q6 15-10 15H40q-16 0-10-15l17-30q5-9 13-9Z" fill="#fff"/><path d="M48 66h24v22H48Z" fill="#141414"/>
+      {%- when 'onda' -%}
+        <path d="M26 84q2-46 40-46 26 2 26 24-10-12-22-6 8 4 6 12-14-4-18 4 2 10 34 12Z" fill="#fff"/>
+      {%- when 'girella' -%}
+        <circle cx="60" cy="62" r="28" fill="#fff"/><path d="M60 62q8-6 10 4t-14 10-14-18 22-14 18 24" fill="none" stroke="#D7000F" stroke-width="7"/>
+      {%- else -%}
+        <path d="M28 62q22-28 48-6l18-14q-6 20 0 38L76 68q-26 22-48-6Z" fill="#E59A43"/><circle cx="44" cy="59" r="3" fill="#141414"/><path d="M56 52q8 10 0 20M66 54q6 8 0 16" fill="none"/>
+    {%- endcase -%}
+  </g>
+  <path d="M22 50q6-22 26-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="62" cy="17" r="4.5" fill="#fff"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#141414" stroke-width="7"/>
+</svg>

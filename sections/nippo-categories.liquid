@@ -1,0 +1,85 @@
+<div class="nippo-section nippo-bg-{{ section.settings.background }}">
+  <div class="nippo-wrap">
+    <div class="nippo-head">
+      <div class="nippo-head__title">
+          <h2 class="nippo-title">{{ section.settings.heading | escape }}</h2>
+          {%- render 'nippo-sfx', word: section.settings.sfx, class: 'nippo-head__sfx' -%}
+        </div>
+    </div>
+    <ul class="nippo-tiles" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign count = collection.products_count | default: 0
+          assign image = block.settings.image | default: collection.image
+          if image == blank and block.settings.art == 'photo'
+            assign image = collection.products.first.featured_image
+          endif
+          assign name = block.settings.name | default: collection.title
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="nippo-tile nippo-bg-{{ block.settings.color }}" href="{{ collection.url | default: routes.collections_url }}">
+            <span>
+              <span class="nippo-tile__name">{{ name | escape }}</span>
+              {%- if count == 0 and block.settings.empty_label != blank -%}
+                <span class="nippo-tile__note">{{ block.settings.empty_label | escape }}</span>
+              {%- endif -%}
+            </span>
+            <span class="nippo-tile__art">
+              {%- if image != blank -%}
+                {{ image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '200, 350, 500', sizes: '200px', alt: '' }}
+              {%- else -%}
+                {%- render 'nippo-icon', icon: block.settings.icon -%}
+              {%- endif -%}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Categorie NIPPOMANIA",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Di cosa hai voglia?" },
+    {
+      "type": "select", "id": "sfx", "label": "Scritta manga", "default": "none",
+      "options": [{ "value": "none", "label": "Nessuna" }, { "value": "waku", "label": "Waku waku (entusiasmo)" }, { "value": "mogu", "label": "Mogu mogu (gnam gnam)" }, { "value": "pari", "label": "Pari (croccante)" }]
+    },
+    {
+      "type": "select", "id": "background", "label": "Sfondo", "default": "white",
+      "options": [{ "value": "white", "label": "Bianco" }, { "value": "yellow", "label": "Giallo" }, { "value": "red", "label": "Rosso" }, { "value": "black", "label": "Nero" }]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoria",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collezione" },
+        { "type": "text", "id": "name", "label": "Nome", "info": "Se è vuoto, usa il nome della collezione." },
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        {
+          "type": "select", "id": "art", "label": "Se manca l'immagine", "default": "icon",
+          "options": [{ "value": "icon", "label": "Usa il disegno" }, { "value": "photo", "label": "Usa la foto del primo prodotto" }]
+        },
+        {
+          "type": "select", "id": "icon", "label": "Disegno", "default": "dolci",
+          "options": [{ "value": "dolci", "label": "Dolci" }, { "value": "salati", "label": "Salati" }, { "value": "bevande", "label": "Bevande" }, { "value": "caramelle", "label": "Caramelle" }, { "value": "kit", "label": "Kit" }]
+        },
+        {
+          "type": "select", "id": "color", "label": "Colore", "default": "white",
+          "options": [{ "value": "white", "label": "Bianco" }, { "value": "yellow", "label": "Giallo" }, { "value": "red", "label": "Rosso" }, { "value": "black", "label": "Nero" }, { "value": "pink", "label": "Rosa" }, { "value": "sky", "label": "Azzurro" }]
+        },
+        { "type": "text", "id": "empty_label", "label": "Testo se non ci sono prodotti", "default": "In arrivo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Categorie NIPPOMANIA", "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }] }]
+}
+{% endschema %}
