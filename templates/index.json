@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -165,7 +174,7 @@
       "type": "nippo-strip",
       "settings": {
         "heading": "Spedizione gratis da 59 €",
-        "text": "<p>Sotto i 59 € costa 5,90 €. Spediamo in tutta Italia.</p>",
+        "text": "<p>Consegna in 48 ore lavorative in tutta Italia.</p>",
         "button_label": "Come spediamo",
         "button_link": "/pages/spedizioni",
         "background": "sky"
